@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITMA Chust ixtisoslashtirilgan maktabi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a56db;
+            --secondary-color: #0e9f6e;
+            --accent-color: #ff5a1f;
+            --text-color: #1f2937;
+            --light-bg: #f9fafb;
+            --white: #ffffff;
+            --gray-light: #e5e7eb;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+            font-size: 17px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0d4cb5);
+            color: var(--white);
+            padding: 1.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .logo i {
+            font-size: 2.4rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(rgba(26, 86, 219, 0.05), rgba(14, 159, 110, 0.05));
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 850px;
+            margin: 0 auto 2.5rem;
+            color: #555;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 5rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 3.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .content-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+        }
+        
+        .image-container {
+            margin: 2.5rem 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .content-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-top: 2.5rem;
+        }
+        
+        .content-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-box {
+            background-color: rgba(26, 86, 219, 0.05);
+            border-left: 5px solid var(--primary-color);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .highlight-box h4 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Teachers Section */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 2rem;
+        }
+        
+        .teacher-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .teacher-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .teacher-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .teacher-card:hover .teacher-image img {
+            transform: scale(1.08);
+        }
+        
+        .teacher-info {
+            padding: 1.8rem;
+        }
+        
+        .teacher-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .teacher-info .title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), #0d4cb5);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.6rem;
+            }
+            
+            .content-section {
+                padding: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .content-section {
+                padding: 2rem;
+            }
+            
+            .content-section h3 {
+                font-size: 1.8rem;
+            }
+            
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            section {
+                padding: 3.5rem 0;
+            }
+            
+            .content-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="logo-text">
+                        <h1>ITMA Chust</h1>
+                        <p>Ixtisoslashtirilgan maktabi</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#about">Maktab haqida</a></li>
+                        <li><a href="#teachers">Ustozlar</a></li>
+                        <li><a href="#gallery">Gallereya</a></li>
+                        <li><a href="#activities">Faoliyat</a></li>
+                        <li><a href="#contact">Aloqa</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>ITMA Chust Ixtisoslashtirilgan Maktabi</h2>
+            <p>Zamonaviy ta'lim, innovatsion yondashuv va yuqori malakali mutaxassislarni tayyorlash markazi. Biz kelajakni quramiz!</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maktabimiz haqida</h2>
+                <p>ITMA Chust ixtisoslashtirilgan maktabi - bu zamonaviy texnologiyalar va an'analarni uyg'unlashtirgan ta'lim muassasasi</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>Maktabimiz tarixi va missiyasi</h3>
+                
+                <div class="image-container">
+                    <img src="Kirish.jpg" alt="ITMA Chust maktabining kirish qismi">
+                    <div class="image-caption">ITMA Chust maktabining asosiy kirish qismi</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust ixtisoslashtirilgan maktabi Namangan viloyati Chust tumanida joylashgan bo'lib, zamonaviy ta'lim berishga ixtisoslashgan yetakchi o'quv muassasalaridan biridir. Maktabimiz o'z faoliyatini 2010-yilda boshlagan va o'tgan yillar davomida mintaqadagi eng yaxshi ixtisoslashtirilgan ta'lim markazlaridan biriga aylangan.</p>
+                    
+                    <p>Maktabimizning asosiy maqsadi - kelajak avlodni zamonaviy bilimlar, innovatsion texnologiyalar va amaliy ko'nikmalar bilan qurollantirish. Biz har bir o'quvchining individual qobiliyatlarini aniqlash va ularni rivojlantirishga qaratilgan shaxsga yo'naltirilgan ta'lim metodologiyasini qo'llaymiz.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Maktabimizning ustunliklari:</h4>
+                        <p>• Zamonaviy o'quv laboratoriyalari va kompyuter sinflari<br>
+                        • Tajribali va innovatsion fikrlashga ega o'qituvchilar<br>
+                        • Xalqaro ta'lim standartlariga mos dasturlar<br>
+                        • Amaliyotga yo'naltirilgan o'quv jarayoni<br>
+                        • O'quvchilarni ijtimoiy loyihalarda qatnashish imkoniyatlari</p>
+                    </div>
+                    
+                    <p>Maktabimizda ta'lim ikki tilli (o'zbek va ingliz) olib boriladi, bu esa o'quvchilarga xalqaro miqyosda raqobatbardosh bo'lish imkoniyatini beradi. Har yili maktabimiz bitiruvchilari respublika va xalqaro olimpiadalarda yuqori natijalarni qo'lga kiritishadi, O'zbekistonning nufuzli oliy ta'lim muassasalariga kirishadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maktab ustozlari</h2>
+                <p>Bizning malakali o'qituvchilarimiz - bu maktabimiz muvaffaqiyatining asosiy kaliti</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>Ustozlarimiz bilan tanishing</h3>
+                
+                <div class="image-container">
+                    <img src="Ustozlar.jpg" alt="ITMA Chust maktabi ustozlari">
+                    <div class="image-caption">ITMA Chust maktabining tajribali o'qituvchilari jamoasi</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust ixtisoslashtirilgan maktabining o'qituvchilar jamoasi yuqori malakali, innovatsion fikrlashga ega va o'z sohasining mutaxassislaridan iborat. Ustozlarimiz nafaqat o'z fanlarini mukammal bilishadi, balki zamonaviy pedagogik texnologiyalarni o'quv jarayonida samarali qo'llash mahoratiga ham egadirlar.</p>
+                    
+                    <p>Maktabimizda ishlaydigan o'qituvchilarning 80% dan ortig'i oliy toifali mutaxassislar bo'lib, ular respublika va xalqaro miqyosdagi seminarlar, treninglar va malaka oshirish kurslarida muntazam qatnashib turadilar. Har bir o'qituvchi o'z sohasidagi eng yangi metodikalarni o'zlashtirish va o'quv jarayoniga tatbiq etishga intiladi.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>O'qituvchilarimizning malaka oshirish yo'nalishlari:</h4>
+                        <p>• STEAM ta'limi (Fan, Texnologiya, Muhandislik, San'at, Matematika)<br>
+                        • Zamonaviy axborot texnologiyalari va dasturlash<br>
+                        • Interfaol ta'lim metodlari va loyihalar<br>
+                        • Xalqaro ta'lim standartlari (IB, Cambridge)<br>
+                        • Psixologik-pedagogik mahoratni oshirish</p>
+                    </div>
+                    
+                    <p>Ustozlarimiz o'quvchilar bilan individual ishlashga alohida e'tibor berishadi. Har bir o'quvchining qobiliyatlari, qiziqishlari va rivojlanish ehtiyojlari hisobga olinadi. O'qituvchilarimiz nafaqat bilim beruvchi, balki yoshlarga hayotiy maslahatchi, ularning ijodiy va intellektual salohiyatini ochishda yordamchi vazifasini bajaradilar.</p>
+                </div>
+                
+                <h3 style="margin-top: 4rem;">Asosiy ustozlarimiz</h3>
+                <div class="teachers-grid">
+                    <div class="teacher-card">
+                        <div class="teacher-image">
+                            <img src="Avazbek_ustoz.jpg" alt="Avazbek ustoz">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>Avazbek ustoz</h4>
+                            <span class="title">Matematika va robototexnika</span>
+                            <p>15 yillik tajribaga ega. O'quvchilari respublika olimpiadalarida ko'plab sovrinli o'rinlarni qo'lga kiritgan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card">
+                        <div class="teacher-image">
+                            <img src="Naimbek_ustoz.jpg" alt="Naimbek ustoz">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>Naimbek ustoz</h4>
+                            <span class="title">Biologiya</span>
+                            <p>10+ yillik tajriba. Biologiya bo'yicha mutaxassis. Juda ham ko'p o'quvchilarni olimpiadalarga olib chiqqan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card">
+                        <div class="teacher-image">
+                            <img src="Xalima_ustoz.jpg" alt="Xalima ustoz">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>Xalima ustoz</h4>
+                            <span class="title">Ona tili va adabiyot</span>
+                            <p>Uzoq yillik pedagogik tajriba. Ona tili va adabiyot sertifikatlarga ega. Milliy sertifikat uchun tayyorlov kurslari o'tadi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maktab faoliyati</h2>
+                <p>ITMA Chust maktabida o'quv jarayoni bilan bir qatorda turli yo'nalishdagi qo'shimcha faoliyatlar olib boriladi</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>Dars jarayoni va metodologiyasi</h3>
+                
+                <div class="image-container">
+                    <img src="Dars.jpg" alt="ITMA Chust maktabida dars jarayoni">
+                    <div class="image-caption">ITMA Chust maktabida zamonaviy usullarda olib boriladigan dars jarayoni</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust ixtisoslashtirilgan maktabida darslar zamonaviy ta'lim texnologiyalari asosida olib boriladi. Har bir sinfda interfaol doskalar, multimedia projektorlari va zamonaviy kompyuter texnikasi mavjud. Darslar an'anaviy usullardan farqli ravishda interfaol, loyihaviy va amaliy yo'nalishda tashkil etiladi.</p>
+                    
+                    <p>Maktabimizda dasturlash va robototexnika bo'yicha alohida e'tibor beriladi. O'quvchilar 5-sinfdan boshlab dasturlash asoslarini o'rganishadi, 8-9-sinflarda esa robototexnika va sun'iy intellekt asoslari bilan tanishishadi. Bu ularning mantiqiy fikrlash, muammolarni hal qilish va ijodiy yondashuv qobiliyatlarini rivojlantiradi.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Maktabimizda qo'llaniladigan innovatsion ta'lim usullari:</h4>
+                        <p>• Loyihaviy ta'lim (Project-Based Learning)<br>
+                        • Muammoli ta'lim (Problem-Based Learning)<br>
+                        • Hamkorlikdagi ta'lim (Collaborative Learning)<br>
+                        • Teskari sinf (Flipped Classroom)<br>
+                        • STEAM yondashuvi (Fan, Texnologiya, Muhandislik, San'at, Matematika)<br>
+                        • O'yinlashtirilgan ta'lim (Gamification)</p>
+                    </div>
+                    
+                    <p>Har bir o'quvchi o'z qobiliyatlari va qiziqishlariga mos keladigan qo'shimcha kurs va to'garaklarda qatnashish imkoniyatiga ega. Maktabimizda robototexnika, dasturlash, dizayn, video montaj, ingliz tili, matematika kabi yo'nalishlarda 15 dan ortiq to'garaklar faoliyat ko'rsatmoqda.</p>
+                </div>
+            </div>
+            
+            <div class="content-section" style="margin-top: 4rem;">
+                <h3>Robototexnika va texnologik ta'lim</h3>
+                
+                <div class="image-container">
+                    <img src="Robototexnika.jpg" alt="Robototexnika to'garagi">
+                    <div class="image-caption">ITMA Chust maktabida robototexnika to'garagi ishlari</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>Robototexnika - bu ITMA Chust maktabining asosiy yo'nalishlaridan biri. Maktabimizda robototexnika bo'yicha zamonaviy laboratoriya mavjud bo'lib, unda Lego Mindstorms, Arduino, Raspberry Pi va boshqa platformalar asosida robotlar yasash va dasturlash bo'yicha ishlar olib boriladi.</p>
+                    
+                    <p>Robototexnika to'garagimizning ishtirokchilari har yili respublika va xalqaro robototexnika tanlovlarida ishtirok etib, yuqori natijalarni qo'lga kiritishadi. O'tgan yil maktabimizning robototexnika jamoasi "RoboFest" respublika tanlovida 1-o'rinni egalladi va xalqaro musobaqada O'zbekistonni vakillik qildi.</p>
+                    
+                    <p>Robototexnika to'garagida o'quvchilar nafaqat robotlar yasashni, balki ularni dasturlash, sensorlar bilan ishlash, sun'iy intellekt asoslari va mashina o'rganish tamoyillarini ham o'rganadilar. Bu ularning muhandislik fikrlashini rivojlantiradi, texnik muammolarni hal qilish ko'nikmalarini shakllantiradi.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Robototexnika to'garagining asosiy yo'nalishlari:</h4>
+                        <p>• Mobil robotlar yasash va dasturlash<br>
+                        • Manipulyatorlar va sanoat robotlari<br>
+                        • Avtonom transport vositalari<br>
+                        • Dronlar va uchuvchi robotlar<br>
+                        • Sun'iy intellekt asoslari va kompyuter ko'rish<br>
+                        • 3D modellezish va chop etish</p>
+                    </div>
+                    
+                    <p>Maktabimizda robototexnika bo'yicha o'quvchilarning yosh guruhlariga qarab dasturlar tuzilgan. Boshlang'ich sinf o'quvchilari uchun oddiy robotlar yasash va vizual dasturlash muhitlarida ishlash, katta sinf o'quvchilari uchun esa murakkab robotik tizimlar va C++, Python kabi dasturlash tillarida dasturlash o'rgatiladi.</p>
+                </div>
+            </div>
+            
+            <div class="content-section" style="margin-top: 4rem;">
+                <h3>Ijodiy va intellektual faoliyat</h3>
+                
+                <div class="image-container">
+                    <img src="Sanatsaroy.jpg" alt="San'at saroyi faoliyati">
+                    <div class="image-caption">ITMA Chust maktabida san'at saroyi faoliyati</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust maktabida nafaqat texnik, balki ijodiy yo'nalishdagi faoliyatlarga ham alohida e'tibor beriladi. San'atsaroyimizda o'quvchilar tasviriy san'at, raqs, musiqa, teatr kabi ijodiy faoliyat turlari bilan shug'ullanishlari mumkin. Bu ularning estetik didini rivojlantirish, ijodiy qobiliyatlarini ochish va psixologik jihatdan tinchlanish imkoniyatini beradi.</p>
+                    
+                    <p>Maktabimizning san'atsaroyida professional rassomlar, xoreograflar va musiqachilar o'quvchilar bilan ishlaydilar. Har yili maktabimizda "Bahar festivallari", "ITMA San'at ko'rgazmasi", "Madaniyat va san'at haftaligi" kabi tadbirlar o'tkaziladi, unda o'quvchilar o'z ijodiy ishlarini namoyish etishlari mumkin.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>San'atsaroyimizning asosiy yo'nalishlari:</h4>
+                        <p>• Tasviriy san'at (rasm, grafika, haykaltaroshlik)<br>
+                        • An'anaviy va zamonaviy raqs<br>
+                        • Vokal va cholg'u asboblari<br>
+                        • Teatr san'ati va dramaturgiya<br>
+                        • Fotografiya va video montaj<br>
+                        • Dizayn va me'morchilik asoslari</p>
+                    </div>
+                    
+                    <p>Zakovat klubi maktabimizning yana bir muhim intellektual faoliyati hisoblanadi. Bu klubda o'quvchilar mantiqiy fikrlash, tezkor javob berish, strategik o'yinlar va intellektual musobaqalarga tayyorlanadilar. Klub a'zolari har yili "Zakovat", "Bilimdon", "Intellektual bahslar" kabi respublika miqyosidagi tanlovlarda faol ishtirok etishadi va ko'plab sovrinli o'rinlarni qo'lga kiritishadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maktab hayotidan lavhalar</h2>
+                <p>ITMA Chust maktabining kundalik hayoti, tadbirlari va faoliyatidan fotolavhalar</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>Maktabimizning ichki va tashqi ko'rinishi</h3>
+                
+                <div class="image-container">
+                    <img src="Koridor.jpg" alt="Maktab koridori">
+                    <div class="image-caption">ITMA Chust maktabining zamonaviy jihozlangan asosiy koridori</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust maktabining binosi zamonaviy me'morchilik talablariga mos ravishda qurilgan. Binoda tabiiy yorug'likdan maksimal darajada foydalanish, energiya tejovchi texnologiyalar va ekologik toza materiallardan foydalanish hisobga olingan. Koridorlar keng, yorug' va o'quvchilarning dam olishi, o'zaro muloqot qilishi uchun qulay sharoitlar yaratilgan.</p>
+                    
+                    <p>Maktabimizning har bir koridori o'quvchilarning bilim olish jarayoniga ilhom beradigan tarzda bezatilgan. Devorlarda taniqli olimlar, yutuqli bitiruvchilar, ilmiy kashfiyotlar va motivatsion ma'lumotlar joylashgan. Har bir qavatda o'quvchilar uchun dam olish zonalari, kitob o'qish joylari va loyihalar ustida ishlash uchun maxsus stollar mavjud.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Maktab infratuzilmasi:</h4>
+                        <p>• 25 ta zamonaviy o'quv sinflari<br>
+                        • 5 ta kompyuter va robototexnika laboratoriyalari<br>
+                        • Katta o'quv kutubxonasi (10,000 dan ortiq kitob)<br>
+                        • 500 o'rinli konferensiya zali<br>
+                        • Sport zali va ochiq sport maydonchasi<br>
+                        • Oshxona va dam olish xonalari<br>
+                        • San'atsaroy va ijodiy ustaxonalar</p>
+                    </div>
+                    
+                    <p>Maktabimiz hovlisi ham o'quvchilarning dam olishi va faol istirohati uchun qulay sharoitlar yaratilgan. Bu yerda yashil maydonlar, sport maydonchalari, dam olish pavilyonlari va o'yin-kulgi uchun joylar mavjud. Maktab atrofi ekologik jihatdan toza va havoni tozalovchi o'simliklar bilan obod qilingan.</p>
+                </div>
+            </div>
+            
+            <div class="content-section" style="margin-top: 4rem;">
+                <h3>Yig'ın va tadbirlar</h3>
+                
+                <div class="image-container">
+                    <img src="Yigin.jpg" alt="Maktab yig'ini">
+                    <div class="image-caption">ITMA Chust maktabida o'quvchilar yig'ini va tadbir</div>
+                </div>
+                
+                <div class="content-text">
+                    <p>ITMA Chust maktabida muntazam ravishda turli maqsadlardagi yig'ınlar va tadbirlar o'tkaziladi. Har hafta dushanba kuni o'quvchilar uchun an'anaviy tantanali yig'ın o'tkaziladi, unda maktab hayotidagi muhim voqealar, yutuqlar va rejalar haqida ma'lumot beriladi. Bu yig'ınlar o'quvchilarda maktabga mansublik hissini, jamoa ruhini va mas'uliyatni shakllantirishga xizmat qiladi.</p>
+                    
+                    <p>Maktabimizda o'quv yili davomida turli mavzulardagi tadbirlar o'tkaziladi: "Bilim bayrami", "Fan va texnologiya haftaligi", "Madaniyat merosi kunlari", "Ekologik tarbiya haftaligi", "Sport kunlari" va boshqalar. Har bir tadbir o'quvchilarning faol ishtiroki, loyihalar tayyorlashi va ijodiy ishlarini namoyish etishi bilan o'tadi.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Maktabimizning an'anaviy tadbirlari:</h4>
+                        <p>• "Yangi o'quv yili" tantanali marosimi (1-sentabr)<br>
+                        • "O'qituvchi va murabbiylar kuni" bayrami (1-oktabr)<br>
+                        • "Mustaqillik kuni" kontserti (1-sentabr)<br>
+                        • "Navro'z" an'anaviy bayrami (21-mart)<br>
+                        • "Bitiruvchilar kuni" tantanali marosimi (25-may)<br>
+                        • "Maktab yil yakuni" kontserti (30-may)<br>
+                        • "Yozgi lager" dasturi (iyun-iyul)</p>
+                    </div>
+                    
+                    <p>Har bir tadbir o'quvchilarning tashkiliy qobiliyatlarini rivojlantirish, jamoada ishlash ko'nikmalarini oshirish va ijodiy salohiyatlarini namoyish etish imkoniyatini beradi. Maktabimizda o'quvchilar o'z-o'zini boshqarish organlari faoliyat ko'rsatadi, ular maktab hayotidagi muhim masalalar, tadbirlar tashkiloti va o'quv jarayonini takomillashtirish bo'yicha qarorlar qabul qilishda faol ishtirok etadilar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ITMA Chust</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Namangan viloyati, Chust tumani</p>
+                    <p><i class="fas fa-phone"></i> +998 99 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@itmachust.uz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ish vaqti</h4>
+                    <p>Dushanba - Juma: 8:00 - 18:00</p>
+                    <p>Shanba: 9:00 - 14:00</p>
+                    <p>Yakshanba: Dam olish kuni</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez havolalar</h4>
+                    <p><a href="#about" style="color: white; text-decoration: none;">Maktab haqida</a></p>
+                    <p><a href="#teachers" style="color: white; text-decoration: none;">Ustozlar</a></p>
+                    <p><a href="#activities" style="color: white; text-decoration: none;">Faoliyat</a></p>
+                    <p><a href="#gallery" style="color: white; text-decoration: none;">Gallereya</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ITMA Chust ixtisoslashtirilgan maktabi. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation to elements when scrolling
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe content sections
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(section);
+        });
+        
+        // Observe teacher cards
+        document.querySelectorAll('.teacher-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
